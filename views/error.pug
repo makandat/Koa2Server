@@ -1,0 +1,35 @@
+doctype html 
+html
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title エラー
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css')
+    style.
+      h1 {
+        color: white;
+        text-align: center;
+        border-radius: 8px;
+        border: 3px solid orange;
+        font-size: 3em;
+        background-color: red;
+      }
+      .message {
+        color: magenta;
+        font-size: 1.5em;
+        padding: 5px;
+        font-weight: bold;
+        text-align: center;
+      }
+  body
+  .container
+    h1 エラー
+    p &nbsp;
+    .message #{message}
+    p(style='text-align: center; margin-top: 30px;  font-size: 1.2em;')
+      if hreftype === 'home'
+        a(href='/') ホームへ戻る
+      else if hreftype === 'close'
+        a(href='javascript:window.close()') ウィンドウを閉じる
+      else
+        a(href='javascript:history.back()') 戻る

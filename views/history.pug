@@ -1,0 +1,96 @@
+doctype html 
+html 
+  head 
+    meta(charset='utf-8') 
+    meta(name='viewport', content='width=device-width, initial-scale=1') 
+    title #{title} 
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css') 
+    style. 
+      h1 {
+        color: red;
+        border-radius: 8px;
+        border: thin solid orange;
+        font-size: 3em;
+        background-color: ivory;
+      }
+      div.menu {
+        background: mintcream;
+        padding: 10px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+      }
+      div.message {
+        color: magenta;
+        font-size: 1.2em;
+        padding: 5px;
+        font-weight: bold;
+        text-align: center;
+      }
+    script.
+      // フィルタ
+      function filter() {
+        const filtertext = document.getElementById('filter').value
+        location.href = '/history?filter=' + encodeURIComponent(filtertext)
+      }
+
+      // 古い履歴を削除
+      function delete_history() {
+        const lines = document.getElementById('remove_history').value
+        fetch("/remove_history?lines=" + lines)
+        .then(res => res.text())
+        .then(text => message.innerText = text)
+      }
+  body 
+    header 
+      .container 
+        h1(class='text-center p-4') #{title} 
+        hr 
+        .sticky-top.text-end.me-1.mt-2 
+          a(href="#top") &#x1f53c;Top 
+          | &nbsp; 
+          a(href="#bottom") &#x1f53d;Bottom 
+        .menu
+          a(href="javascript:window.close()") &#x2757;閉じる
+          |　|　
+          a(href='/history') &#x23cf;リセット 
+          |　|　 
+          a(href='javascript:location.reload()') &#x1f504;リロード 
+          |　|　 
+          a(href='/history?order=ASC') &#x2b07;昇順で表示 
+          |　|　
+          a(href='/history?order=DESC') &#x2b06;降順で表示
+          |　
+          input(type="text", name="filter", id="filter", style="border-radius:4px;")
+          input(type="button" value="フィルタ", onclick="javascript: filter()")
+          |　
+          input(type="number", name="remove_history", id="remove_history", size="6", value="10", style="text-align:right;border-radius:4px;")
+          | 行の古い履歴を&nbsp;
+          input(type="button" value="削除", onclick="javascript: delete_history()")
+    body 
+      .container 
+        if history.length == 0
+          .message#message 履歴はありません
+        else
+          .message#message #{message}
+          table.table.table-striped 
+            thead 
+              tr 
+                th(scope='col') id 
+                th(scope='col') 動画のパス名
+                th(scope='col') 視聴数
+                th(scope='col') 視聴日時 
+            tbody 
+              each item in history
+                - var fileName = item.path
+                tr 
+                  td #{item.id} 
+                  td
+                    a(href="/play?path=" + fileName, target="_blank")= item.path
+                  td #{item.count}
+                  td #{item.last_date}
+    footer 
+      .container.text-center.mt-4.mb-4 
+        a(href="#top") &#x1f53c;Top 
+        | &nbsp; 
+        a#bottom
+        | &nbsp; 

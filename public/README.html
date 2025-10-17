@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset=""utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>README</title>
+    <link rel="stylesheet" href="style1.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  </head>
+  <body class="container">
+    <header>
+      <h1 style="color:rgb(194, 37, 148);">KOA2 server README</h1>
+    </header>
+
+    <article class="mt-4 ms-4">
+      <h2 style="color:darkblue;">&#x1f4d9; このウェブアプリケーションについて</h2>
+      <ul>
+        <li>KOA2 server はアニメ動画シリーズなどを管理するためのウェブアプリである。</li>
+      </ul>
+
+      <h2 style="color:darkblue;">&#x1f4d9; インストール</h2>
+       <ol>
+        <li>npm init で package.json を作成する。</li>
+        <li>npm install でモジュールをインストールする。</li>
+        <li>サブフォルダの作成: public, views</li>
+       </ol>
+       
+      <h2 style="color:darkblue;">&#x1f4d9; 起動</h2>
+       <p>node index.js または npm start で起動できる。</p>
+
+      <h2 style="color:darkblue;">&#x1f4d9; 操作方法</h2>
+       <h3>データの登録</h3>
+        <p>アニメシリーズをデータベースに登録するにはメインページで「項目を追加」メニューを実行する。アニメシリーズは1つのフォルダに入っているとする。</p>
+
+       <h3>データの検索</h3>
+        <ul>
+         <li> メニューのテキストボックスに検索ワードを入力し「検索」ボタンをクリックする。</li>
+         <li>「お気に入り」メニューは fav の値が正である項目のみを表示する。</li>
+        </ul>
+       <h3>動画の表示</h3>
+        <p>
+         path の項目はリンクが張ってあるので、そのリンクをクリックするとそのフォルダ内の動画一覧が表示される。その一覧の中から見たい動画をクリックすると、その動画が新しく開いたタブ上で表示される。
+        </p>
+
+       <h3>項目の修正</h3>
+        <p>id の項目はリンクが張ってあるので、その項目をクリックするとその項目の更新フォームが表示される。</p>
+
+        <h3>視聴履歴の表示</h3>
+        <p>メインページで「視聴履歴」をクリックすると、視聴履歴ページが表示される。</p>
+    </article>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+  </body>
+</html>

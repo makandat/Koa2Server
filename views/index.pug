@@ -1,0 +1,96 @@
+doctype html
+html
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title #{title}
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css')
+    style.
+      h1 {
+        color: red;
+        border-radius: 8px;
+        border: thin solid orange;
+        font-size: 3em;
+        background-color: ivory;
+      }
+      div.menu {
+        background: mintcream;
+        padding: 10px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+      }
+      div.message {
+        color: magenta;
+        font-size: 1.2em;
+        padding: 5px;
+        font-weight: bold;
+        text-align: center;
+      }
+    script.
+      // フィルタ
+      function filterItems() {
+        const filter = document.getElementById('filter').value.toLowerCase()
+        location.href = '/?filter=' + encodeURIComponent(filter)
+      }
+  body
+    .container
+      h1(class='text-center p-4') #{title}
+      hr
+      .sticky-top.text-end.me-1.mt-2
+        a(href="#top") &#x1f53c;Top
+        | &nbsp;/&nbsp;
+        a(href="#bottom") &#x1f53d;Bottom
+      .menu 
+        a(href='/') &#x23cf;リセット
+        |　|　
+        a(href='javascript:location.reload()') &#x1f504;リロード
+        |　|　
+        a(href='/additem', target='_blank') &#x1f7e7;項目を追加
+        |　|　
+        a(href='/favorites') &#x1fa77;お気に入り
+        |　|　
+        a(href='/?order=ASC') &#x2b07;昇順で表示
+        |　|　
+        a(href='/?order=DESC') &#x2b06;降順で表示
+        |　|　
+        input(type='text', id="filter", style='border-radius: 5px; border-width: 1px;', size='20')
+        button(type='button', style="border-radius: 5px; border-width: 1px;", onclick='filterItems()') 絞り込む
+        |　|　
+        a(href='/history', target="_blank") &#x1f4d3;視聴履歴
+        |　|　
+        a(href="README.html", target="_blank") &#x1f4d6;README
+      
+      .message #{message}
+      
+      if items.length > 0
+        table(class='table table-bordered mt-3 table-striped')
+          tr
+            th id
+            th title
+            th path
+            th media
+            th fav
+            th count
+            th info 
+            th date
+          each item in items
+            tr
+              td
+                a(href='/updateitem/' + item.id, target='_blank') #{item.id}
+              td #{item.title}
+              td
+                a(href='/folder_contents/' + item.id, target='_blank') #{item.path}
+              td #{item.media}
+              td #{item.fav}
+              td #{item.count}
+              td #{item.info}
+              td #{item.date}
+
+      footer.mt-5
+        a#bottom
+        hr
+        p.text-center &copy; Anime List Web App&nbsp;
+          a(href="#top") TOP
+        p &nbsp;
+        p &nbsp;
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js') 

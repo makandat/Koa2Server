@@ -1,0 +1,54 @@
+doctype html 
+html 
+ head 
+  meta(charset='utf-8') 
+  meta(name='viewport', content='width=device-width, initial-scale=1') 
+  title 項目の追加 
+  link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css') 
+  style. 
+   h1 {
+     color: red;
+     border-radius: 8px;
+     border: thin solid orange;
+     font-size: 3em;
+     background-color: ivory;
+   }
+   div.menu {
+     background: mintcream;
+     padding: 10px;
+     margin-top: 8px;
+     margin-bottom: 8px;
+   }
+   div.message {
+     color: magenta;
+     font-size: 1.2em;
+     padding: 5px;
+     font-weight: bold;
+     text-align: center;
+   }
+
+  body
+   .container
+    h1(class='text-center p-4') 項目の追加 
+
+    .message #{message} 
+      
+    form(method='post', action='/additem')
+     .mb-3
+      label.form-label(for='title') タイトル (アニメのシリーズ名)
+       input.form-control(type='text', id='title', name='title', size='80',value=title required)
+     .mb-3
+      label.form-label(for='path') パス (動画ファイルを含むフォルダのパス)
+       input.form-control(type='text', id='path', name='path', size='150', value=path required)
+      .mb-3
+      label.form-label(for='media') メディア (ボリューム名など)
+       input.form-control(type='text', id='media', name='media', size='20', value=media)
+      .mb-3
+      label.form-label(for='fav') お気に入り
+       input.form-control(type='number', id='fav', name='fav', value=fav)
+      .mb-3
+      label.form-label(for='info') 情報
+       input.form-control(type='text', id='info', name='info', size='150', value=info) 
+      button.btn.btn-primary.mt-4(type='submit') 追加する
+      |&nbsp;&nbsp;
+      button.btn.btn-secondary.mt-4(type='button', onclick='javascript:window.close()') このページを閉じる

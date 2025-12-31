@@ -97,7 +97,7 @@ export default class Anime {
   }
 
   // 動画視聴履歴に項目を追加する
-  addHistory(file) {
+  async addHistory(file) {
     // すでに履歴にこのファイルが存在するか？
     const sqlCheck = `SELECT id FROM history WHERE path = ?`
     const stmtCheck = this.db.prepare(sqlCheck)
@@ -109,15 +109,19 @@ export default class Anime {
       stmt.run(file)
     }
     else {
-      // 既に存在する場合は count をインクリメントし、date を更新する
-      const sql = `UPDATE history SET count = count + 1, last_date = date() WHERE path = ?`
-      const stmt = this.db.prepare(sql)
-      stmt.run(file)
+      // 既に存在する場合は count をインクリメントし、date を更新したデータを挿入する。
+      // const sql = `UPDATE history SET count = count + 1, last_date = date() WHERE path = ?`
+      let stmt = this.db.prepare('SELECT MAX(count) AS maxcount FROM history WHERE path = ?')
+      let rows = stmt.all(file)
+      let count = rows[0].maxcount + 1
+      const sql = `INSERT INTO history (path, count, last_date) VALUES (?, ?, date())`
+      stmt = this.db.prepare(sql)
+      stmt.run(file, count)
     }
   }
 
   // 視聴履歴を取得する
-  getHistory(order, filter='') {
+  async getHistory(order, filter='') {
     let sql = 'SELECT id, [path], [count], last_date FROM history'
     if (filter != '') {
       sql += ` WHERE instr(path, '${filter}')`

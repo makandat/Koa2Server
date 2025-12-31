@@ -11,7 +11,7 @@ CREATE TABLE anime (
 
 CREATE TABLE history (
    id integer primary key autoincrement,
-   [path] text not null unique,
+   [path] text not null,
    [count] integer default 0,
    last_date date
 );

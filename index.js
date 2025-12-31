@@ -207,7 +207,7 @@ router.get('/play', async (ctx) => {
     if (id2 != null)  
       animeDb.incrementCount(id2)
     // 履歴にこの動画を追加する
-    animeDb.addHistory(path1)
+    await animeDb.addHistory(path1)
     // 動画を表示する。
     await ctx.render('show_video', {'title': title, 'path': path1})
   }
@@ -237,7 +237,7 @@ router.get('/history', async (ctx) => {
   let message = ''
   const filter = ctx.query.filter || ''
   const order = ctx.query.order || 'ASC'
-  const items = animeDb.getHistory(order, filter)
+  const items = await animeDb.getHistory(order, filter)
   if (items.length == 0) {
     message = '視聴履歴がありません。'
   }
